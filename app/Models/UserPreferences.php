@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class UserPreferences extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'favorite_genres',
+    ];
+
+    protected $casts = [
+        'favorite_genres' => 'array',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
